@@ -29,7 +29,7 @@ if((Get-FileHash $node).Hash -ne '14C768F33959DD5678C37BE4D8C31784F6821DEDD3B7FE
 Copy-Item $node -Destination $app
 Invoke-WebRequest https://raw.githubusercontent.com/nodejs/node/v26.14.0/LICENSE -OutFile "$app/node-LICENSE.txt"
 Copy-Item "$build/nsis-3.13/COPYING" "$app/nsis-LICENSE.txt"
-foreach($name in @('LICENSE','README.md','preview.png','chat.mjs','collaboration.mjs','network.mjs','providers.mjs','server.mjs','workspace.mjs','web_worker.py','search.py')){
+foreach($name in @('LICENSE','README.md','preview.png','chat.mjs','collaboration.mjs','network.mjs','providers.mjs','server.mjs','workspace.mjs','web_worker.py','search.py','updates.mjs')){
     Copy-Item -LiteralPath (Join-Path $src $name) -Destination $app
 }
 New-Item -ItemType Directory "$app/public" | Out-Null

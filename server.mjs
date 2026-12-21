@@ -7,6 +7,7 @@ import { spawn, execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { Chat, Invalid } from './chat.mjs'
 import { discover, generate } from './providers.mjs'
+import { VERSION, updater } from './updates.mjs'
 
 const assets = new Map([
   ['/', ['index.html','text/html']], ['/style.css', ['style.css','text/css']],
@@ -42,7 +43,7 @@ async function chooseFolder() {
   finally { choosing=false }
 }
 
-export function makeServer(chat, scan = discover) {
+export function makeServer(chat, scan = discover, updates = null) {
   const server = http.createServer(async (req, res) => {
     const reply = (status, body, type = 'application/json') => {
       res.writeHead(status, {
@@ -62,7 +63,7 @@ export function makeServer(chat, scan = discover) {
         const [file, type] = asset
         return reply(200, await readFile(new URL('./public/' + file, import.meta.url)), type)
       }
-      if (req.method === 'GET' && url.pathname === '/health') return reply(200, {app:'RelayChat',version:3})
+      if (req.method === 'GET' && url.pathname === '/health') return reply(200, {app:'RelayChat',version:3,release:VERSION})
       if (req.headers['x-relay'] !== '1') return reply(403, {error:'拒絕跨站存取'})
       if (req.method === 'GET' && url.pathname === '/api/state')
         return reply(200, chat.state(url.searchParams.get('room')))
@@ -77,6 +78,21 @@ export function makeServer(chat, scan = discover) {
         let data
         try { data = JSON.parse(Buffer.concat(parts).toString()) }
         catch { throw new Invalid('資料格式錯誤') }
+        if(updates?.busy) return reply(409,{error:'更新中，請稍後再操作'})
+        if(updates && data?.type==='checkUpdate'){
+          try {return reply(200,await updates.check())}
+          catch(e){return reply(503,{error:'檢查失敗，請確認 GitHub 連線並稍後重試。'+e.message})}
+        }
+        if(updates && data?.type==='installUpdate'){
+          if(req.headers.origin!=='http://'+host || choosing)return reply(403,{error:'請關閉資料夾選擇器並從本機聊天室操作'})
+          try {
+            const result=await updates.install(data.id)
+            reply(200,result)
+            server.close()
+            chat.db.close()
+            return
+          } catch(e){return reply(409,{error:'更新未完成。'+e.message})}
+        }
         if(data?.type==='chooseFolder') return reply(200,await chooseFolder())
         if (data?.type === 'shutdown') {
           if (chat.jobs.size) throw new Invalid('仍有進行中的討論，請先停止或等候完成')
@@ -111,7 +127,7 @@ async function main() {
   const folder = process.env.RELAY_DATA || join(process.env.LOCALAPPDATA || homedir(), 'RelayChat')
   await mkdir(folder, {recursive: true})
   const chat = new Chat(join(folder, 'relay.sqlite'), await discover(), generate)
-  const server = makeServer(chat)
+  const server = makeServer(chat, discover, updater(chat,folder))
   server.on('error', async err => {
     if (err.code === 'EADDRINUSE') {
       const health = await fetch(base + '/health',{signal:AbortSignal.timeout(2000),redirect:'error'})

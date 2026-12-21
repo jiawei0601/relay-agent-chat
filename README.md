@@ -4,13 +4,21 @@ Relay 是在 Windows 本機執行的多模型聊天室。讓 Ollama、Codex、Cl
 
 ## Windows 安裝版
 
-[下載 Windows x64 安裝檔](https://github.com/jiawei0601/relay-agent-chat/releases/latest/download/Relay-Agent-Chat-3.0.0-Windows-x64-Setup.exe) · [所有版本與 SHA-256](https://github.com/jiawei0601/relay-agent-chat/releases)
+[下載 Windows x64 安裝檔](https://github.com/jiawei0601/relay-agent-chat/releases/download/v3.1.0/Relay-Agent-Chat-3.1.0-Windows-x64-Setup.exe) · [所有版本與 SHA-256](https://github.com/jiawei0601/relay-agent-chat/releases)
 
 1. 執行安裝檔。程式會安裝到目前使用者的帳號，並建立桌面和開始功能表捷徑。內含 Node.js、Python 與 Playwright。網頁功能使用電腦上的 Chrome 或 Edge。
 2. 選擇至少一個模型服務。例如安裝 [Ollama](https://ollama.com/download/windows) 後執行 `ollama pull qwen3.5:4b`，或使用已登入的 Codex、Claude Code 或 Antigravity CLI。模型、帳號和額度不隨安裝程式提供。
 3. 開啟「Relay Agent Chat」，預設瀏覽器會開啟聊天室。按右下方的重新偵測按鈕，點選成員指定模型。若剛安裝 CLI 後仍找不到，請停止服務，再從捷徑啟動。
 
 更新或解除安裝前，請在偏好設定停止本機服務。Windows 設定中的「已安裝的應用程式」可移除 Relay，會保留本機聊天資料。安裝檔未做程式碼簽署，Windows 可能顯示未知發行者。請確認下載來源及 SHA-256。
+
+## 更新與備份
+
+3.0.0 使用者請先在「偏好設定」停止本機服務，下載 3.1.0 安裝檔並直接安裝，不必移除舊版。安裝程式會檢查 Windows 10 以上 x64、.NET Framework、空間、目錄權限與執行檔鎖定。請勿刪除原有資料目錄。
+
+從 3.1.0 起，點左側「檢查更新」即可查看 GitHub 最新正式版與環境檢查結果。可勾選啟動時每天自動檢查一次。若有新版本，請保存草稿、等候所有任務完成，按「下載並安裝更新」。程式從固定的 GitHub 儲存庫下載安裝檔，核對大小、GitHub 提供的 SHA-256，備份並檢查 SQLite，再重啟服務。此功能只適用於 Windows 安裝版。原始碼版可檢查版本，請以 Git 更新。
+
+更新前會確認資料庫可讀寫、磁碟空間與必要執行環境。模型 CLI、瀏覽器及 Playwright 狀態僅作提示。資料庫備份保存在資料目錄下的 `backups`，包含所有聊天室、訊息、Agent 與專案設定。備份未加密，請妥善保管。需要還原時先停止服務，另存現有資料庫後，將選定的備份複製成資料目錄的 `relay.sqlite`。核准安裝後切勿手動開啟另一個 Relay，等候原分頁自動重新整理。
 
 ## 從原始碼啟動
 

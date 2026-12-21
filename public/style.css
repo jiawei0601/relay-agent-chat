@@ -1,4 +1,15 @@
 *{box-sizing:border-box}
+#updates.available,.release a{color:var(--accent)}
+.release{padding:14px 16px;background:var(--rail);border-radius:12px;margin-bottom:16px}
+.release strong{font-size:17px}
+.release p,#updateNote{font-size:13px}
+.checks>div{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:7px 0;font-size:13px}
+.checks b{font-size:12px;flex:none}
+.checks .pass b{color:var(--good)}
+.checks .warn b{color:var(--muted)}
+.checks .fail b{color:var(--bad)}
+dialog .autoCheck{display:flex;gap:8px;margin:16px 0 10px;align-items:center}
+dialog .autoCheck input{width:auto;margin:0;accent-color:var(--accent)}
 .web-tag,.refs summary{display:flex;align-items:center;gap:5px;color:var(--accent);font-size:12px;margin-top:4px}
 .refs summary{cursor:pointer;font-size:13px;list-style:none}
 .refs{margin:10px 0;overflow-wrap:anywhere}

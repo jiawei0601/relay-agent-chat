@@ -250,6 +250,59 @@ on('new',()=>roomDialog(true))
 on('rename',()=>roomDialog(false))
 on('roomName',()=>roomDialog(false))
 on('delete',()=>dialog('刪除聊天室',`<p>確定永久刪除「${esc(room.name)}」與全部訊息？團隊設定會保留。</p>`,'刪除',()=>load({type:'delete'}),{destructive:true}))
+const releasePage='https://github.com/jiawei0601/relay-agent-chat/releases/latest'
+async function checkUpdate(quiet=false){
+  const button=$('updates'), label=button.querySelector('span')
+  if(button.disabled)return
+  button.disabled=true
+  if(!quiet) label.textContent='檢查版本與環境中…'
+  try {
+    const result=await request({type:'checkUpdate'})
+    const {available,checks,current,latest,id,size,installed}=result
+    label.textContent=available?'有新版本 '+latest:'檢查更新'
+    button.classList.toggle('available',available)
+    cfg.lastCheck=String(Date.now())
+    if(quiet)return
+    const ready=available && !checks.some(c=>!c.pass&&!c.optional)
+    const status=available?'可更新至 v'+latest+' · '+(size/1048576).toFixed(1)+' MiB':'已是最新版本'
+    dialog('軟體更新',`
+      <div class="release"><strong>${esc(status)}</strong><p>目前版本 v${esc(current)}　<a href="${releasePage}" target="_blank" rel="noopener noreferrer">GitHub 版本說明 ↗</a></p></div>
+      <h3>安裝前環境檢查</h3>
+      <div class="checks">${checks.map(c=>`<div class="${c.pass?'pass':c.optional?'warn':'fail'}"><span>${esc(c.label)}</span><b>${c.pass?'通過':c.optional?'選用功能未就緒':'未通過'}</b></div>`).join('')}</div>
+      <label class="autoCheck"><input type="checkbox" id="autoCheck" ${cfg.autoCheck==='yes'?'checked':''}>啟動時自動向 GitHub 檢查更新（每天一次）</label>
+      <p id="updateNote">${!installed?'目前從原始碼啟動，請透過 Git 更新，或從 GitHub 下載安裝版。':ready?'將驗證下載、備份聊天資料與 Agent 設定，再停止服務並重新啟動。未傳送的草稿不會保留。':available?'請先處理未通過的必要項目，再按檢查更新。':'只會提示新版本，安裝由你決定。'}</p>`,
+      ready?'下載並安裝更新':'完成',async()=>{
+        if(!ready)return
+        const prevent=e=>e.preventDefault()
+        modal.addEventListener('cancel',prevent)
+        $('dismiss').disabled=$('back').disabled=true
+        const note=$('updateNote')
+        try{
+          note.textContent='正在重新檢查環境、下載、驗證 SHA-256 並備份資料，請勿關閉…'
+          const result=await request({type:'installUpdate',id})
+          note.textContent='正在安裝，請稍候。服務重啟後將自動重新整理。'
+          for(let i=0;i<180;i++){
+            await new Promise(resolve=>setTimeout(resolve,2500))
+            const health=await fetch('/health',{cache:'no-store',signal:AbortSignal.timeout(2000)}).then(r=>r.json()).catch(()=>null)
+            if(health?.release===result.version){location.reload();return}
+            if(i>5 && health?.release===current)throw new Error('仍為原版本，請查看安裝提示並重新檢查。')
+          }
+          throw new Error('未能確認重啟，請從開始功能表開啟 Relay。')
+        }catch(e){note.textContent='請確認安裝狀態。';throw e}
+        finally{
+          modal.removeEventListener('cancel',prevent)
+          $('dismiss').disabled=$('back').disabled=false
+        }
+      })
+    $('back').hidden=!ready
+    $('autoCheck').onchange=e=>{cfg.autoCheck=e.target.checked?'yes':'no'}
+  }catch(e){
+    label.textContent='檢查更新'
+    if(!quiet)report(e)
+  }finally{button.disabled=false}
+}
+on('updates',()=>checkUpdate())
+if(cfg.autoCheck==='yes' && Date.now()-Number(cfg.lastCheck||0)>86400000)checkUpdate(true)
 on('prefs',()=>{
   dialog('偏好設定',`<label>外觀<select name="theme">${option('light','淺色',cfg.theme)+option('dark','深色',cfg.theme)}</select></label>
   <label>傳送快捷鍵<select name="enter">${option('enter','Enter',cfg.enter)+option('ctrl','Ctrl + Enter',cfg.enter)}</select></label>
