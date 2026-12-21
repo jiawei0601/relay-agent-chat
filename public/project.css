@@ -1,0 +1,33 @@
+#project{border:1px solid var(--line);font-size:13px;gap:7px;color:var(--muted);padding:7px 10px;max-width:32%;min-width:40px}
+#project span,.folder-row input,.project-roles span,#tip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#project.linked{background:var(--tint);border-color:transparent;color:var(--accent)}
+#project:hover{color:var(--accent);border-color:var(--accent)}
+.folder-row,.project-roles label,#approval,.activity:not(details),.activity summary{display:flex;align-items:center;gap:9px}
+.folder-row button{flex:none;margin-top:5px;background:var(--soft);color:var(--accent)}
+.project-roles{padding:13px 15px 6px;background:var(--rail);border-radius:13px;margin:15px 0;max-height:38vh;overflow:auto}
+.project-roles h3{margin-bottom:10px}
+.project-roles label{margin:0;padding:5px 0}
+.project-roles .avatar{width:34px;height:34px}
+.project-roles small{margin:0;font-weight:400;line-height:1.5}
+.project-roles select{width:145px;flex:none;margin:0 0 0 auto;padding:6px;font-size:13px}
+.note{font-size:13px;margin:6px 0}
+#approval{border:1px solid var(--accent);padding:10px 14px;border-radius:13px;color:var(--accent);background:var(--tint);margin:0 0 10px;font-size:13px}
+#approval button{flex:none;margin-left:auto}
+.review{overflow-wrap:anywhere}
+.diff del,.diff ins{display:block;text-decoration:none}
+.diff del{color:var(--bad)}
+.diff ins{color:var(--good)}
+.review>p,.review h3{margin:11px 0}
+.review small{margin:12px 0}
+.review summary{color:var(--muted);cursor:pointer;margin-top:9px}
+.review pre,.activity pre{max-height:35vh;overflow:auto;font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.activity{font-size:13px;color:var(--muted);margin:9px 0;overflow-wrap:anywhere}
+.activity.danger{color:var(--bad)}
+.activity summary{cursor:pointer;list-style:none}
+.activity summary:hover{color:var(--accent)}
+.activity b{color:var(--ink)}
+.activity:last-child{margin-bottom:20px}
+.activity+article{margin-top:24px}
+.thinking{overflow-wrap:anywhere}
+nav i.waiting{background:#e39c24;flex:none}
+@media(max-width:760px){#project{padding:6px;min-width:33px;border:0}#project span{display:none}#approval{padding:9px}#approval button{padding:7px 9px}.project-roles select{width:122px}}

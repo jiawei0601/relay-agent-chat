@@ -1,0 +1,12 @@
+*.sqlite*
+node_modules/
+__pycache__/
+*.log
+.env
+.env.*
+.venv/
+*.pem
+*.key
+*.pfx
+*.db
+/HANDOFF.md

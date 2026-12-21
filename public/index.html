@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Relay · 多模型聊天室</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/project.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <button id="shade" aria-label="關閉側欄"></button>
+  <aside id="left">
+    <div class="brand"><img src="/logo.svg" width="35" alt="">Relay<span>多模型聊天室</span></div>
+    <button class="primary" id="new" data-i="plus">新增聊天室</button>
+    <label class="search" data-i="search"><input id="search" placeholder="搜尋聊天室" aria-label="搜尋聊天室"><kbd>/</kbd></label>
+    <h3>聊天室</h3>
+    <nav id="rooms"></nav>
+    <footer>
+      <button id="prefs" data-i="settings">偏好設定</button>
+      <div class="status"><i></i><span>本機服務已連線</span></div>
+    </footer>
+  </aside>
+  <main>
+    <header>
+      <button class="square" id="menu" data-i="panel" title="切換聊天室側欄"></button>
+      <button id="roomName" title="重新命名"></button>
+      <div class="spacer"></div>
+      <button id="project" title="專案資料夾與權限"></button>
+      <button id="export" class="square" title="匯出 Markdown" data-i="download"></button>
+      <button id="options" class="square" title="聊天室選單" data-i="more"></button>
+      <button id="teamBtn" class="square" title="Agent 團隊" data-i="users"></button>
+      <div class="popup" id="optionsList" hidden>
+        <button data-i="edit" id="rename">重新命名</button>
+        <button data-i="trash" id="delete" class="danger">刪除聊天室</button>
+      </div>
+    </header>
+    <div id="feed" role="log" aria-label="聊天內容"><div id="log"></div></div>
+    <section id="bottom">
+      <div id="approval" hidden></div>
+      <div id="composer">
+        <textarea id="text" aria-label="輸入訊息" rows="2" maxlength="12000" placeholder="輸入訊息，或用 @ 指定 Agent…"></textarea>
+        <div class="bar">
+          <button id="attach" title="加入文字檔內容" class="square" data-i="clip"></button>
+          <input type="file" id="file" hidden accept=".txt,.md,.csv,.json,.js,.py,.ts,.html,.css,.log">
+          <button id="mention" class="square" title="指定 Agent" data-i="at"></button>
+          <span class="vline"></span>
+          <button id="mode" aria-label="討論模式"></button>
+          <div class="spacer"></div>
+          <button id="send" class="primary" title="傳送"></button>
+        </div>
+        <div class="popup" id="mentions" hidden></div>
+        <div class="popup" id="modes" hidden></div>
+      </div>
+      <div id="tip"></div>
+    </section>
+  </main>
+  <aside id="right">
+    <header><span data-i="users">Agent 團隊</span><span id="count"></span><div class="spacer"></div>
+      <button id="closeTeam" title="收合團隊" class="square" data-i="panel"></button>
+    </header>
+    <div class="roster">
+      <div id="members"></div>
+      <button id="add" data-i="plus">新增 Agent</button>
+    </div>
+    <section id="cli">
+      <div><h3>CLI 狀態</h3><button id="refresh" class="square" title="重新偵測 CLI" data-i="refresh"></button></div>
+      <div id="providers"></div>
+    </section>
+  </aside>
+  <dialog id="modal"></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
