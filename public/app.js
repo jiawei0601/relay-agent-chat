@@ -408,6 +408,8 @@ function send() {
   const {team,error}=route(text,active())
   if(error)return notify(error)
   if(!team.length)return notify('請先新增或啟用 Agent')
+  if(team.some(a=>!provider(a.provider).available || (a.provider==='ollama' && !provider(a.provider).models.includes(a.model))))
+    return notify('請先安裝並啟動 Ollama、下載文字模型，或點成員改用已登入的 CLI。設定後請重新偵測。')
   const project=room.mode==='project'?room.project:null
   const remote=(project?active():team).filter(a=>a.provider!=='ollama')
   const submit=async()=>{

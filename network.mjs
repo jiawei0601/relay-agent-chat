@@ -1,6 +1,8 @@
 import {spawn} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 import {createInterface} from 'node:readline'
+import {existsSync} from 'node:fs'
+const embedded=fileURLToPath(new URL('./runtime/python.exe',import.meta.url))
 
 export const levels=['off','search','read','browser']
 export function networkTools(level) {
@@ -19,7 +21,7 @@ export class Network {
     this.sources=[]
   }
   start() {
-    const child=this.child=spawn('python',['-X','utf8','-u',fileURLToPath(new URL('web_worker.py',import.meta.url)),this.level],
+    const child=this.child=spawn(existsSync(embedded)?embedded:'python',['-B','-X','utf8','-u',fileURLToPath(new URL('web_worker.py',import.meta.url)),this.level],
       {windowsHide:true,stdio:['pipe','pipe','ignore']})
     const fail=()=>this.child===child && this.pending?.reject(new Error('網路工具無法啟動或已結束，請確認 Python、Playwright 和 Chrome'))
     child.on('error',fail)

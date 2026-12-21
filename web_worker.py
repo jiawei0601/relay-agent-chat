@@ -94,9 +94,15 @@ class Reader:
 
     def start(self):
         self.engine=sync_playwright().start()
-        self.browser=self.engine.chromium.launch(channel='chrome',headless=True,
-            proxy={'server':'http://127.0.0.1:1','bypass':'<-loopback>'},
-            args=['--force-webrtc-ip-handling-policy=disable_non_proxied_udp'])
+        for channel in ('chrome','msedge'):
+            try:
+                self.browser=self.engine.chromium.launch(channel=channel,headless=True,
+                    proxy={'server':'http://127.0.0.1:1','bypass':'<-loopback>'},
+                    args=['--force-webrtc-ip-handling-policy=disable_non_proxied_udp'])
+                break
+            except Exception:
+                if channel=='msedge':
+                    raise ValueError('請確認已安裝 Chrome 或 Microsoft Edge')
         context=self.browser.new_context(service_workers='block',accept_downloads=False,
             java_script_enabled=self.level=='browser')
         self.page=context.new_page()

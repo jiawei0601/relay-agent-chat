@@ -2,7 +2,17 @@
 
 Relay 是在 Windows 本機執行的多模型聊天室。讓 Ollama、Codex、Claude Code 和 Antigravity 透過各自的 CLI 討論、委派工作、查閱公開資料及協作修改專案。每位 Agent 可獨立設定模型、角色與網路權限。
 
-## 快速開始
+## Windows 安裝版
+
+[下載 Windows x64 安裝檔](https://github.com/jiawei0601/relay-agent-chat/releases/latest/download/Relay-Agent-Chat-3.0.0-Windows-x64-Setup.exe) · [所有版本與 SHA-256](https://github.com/jiawei0601/relay-agent-chat/releases)
+
+1. 執行安裝檔。程式會安裝到目前使用者的帳號，並建立桌面和開始功能表捷徑。內含 Node.js、Python 與 Playwright。網頁功能使用電腦上的 Chrome 或 Edge。
+2. 選擇至少一個模型服務。例如安裝 [Ollama](https://ollama.com/download/windows) 後執行 `ollama pull qwen3.5:4b`，或使用已登入的 Codex、Claude Code 或 Antigravity CLI。模型、帳號和額度不隨安裝程式提供。
+3. 開啟「Relay Agent Chat」，預設瀏覽器會開啟聊天室。按右下方的重新偵測按鈕，點選成員指定模型。若剛安裝 CLI 後仍找不到，請停止服務，再從捷徑啟動。
+
+更新或解除安裝前，請在偏好設定停止本機服務。Windows 設定中的「已安裝的應用程式」可移除 Relay，會保留本機聊天資料。安裝檔未做程式碼簽署，Windows 可能顯示未知發行者。請確認下載來源及 SHA-256。
+
+## 從原始碼啟動
 
 準備 Windows、Node.js 26 和至少一個可用的模型 CLI。以下指令使用 Git 和已安裝的 Ollama。若已有其他本機文字模型，可略過下載。只使用雲端 CLI 時，可直接啟動後編輯右側 Agent，選擇已登入的服務。
 
